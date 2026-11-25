@@ -203,7 +203,8 @@ const Dashboard = () => {
                 { hasResourceCase && TRAINING_ON && (
                     <GenericTaskCard
                     title="In-service training"
-
+                    description="In-Service training is required to be completed within two years of your first contract. Your resource worker will refer you to this training.
+                                 Once you have completed the training you will be emailed a completion certificate. Upload the training certificate for yourself and any other co-applicants below and your worker will be notified."
                     buttonLabel="Continue"
                     onClick={() => navigate('/caregiver-training')}
                   />)}
