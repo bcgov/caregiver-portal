@@ -71,6 +71,7 @@ li {
     color: var(--typography-color-secondary);
     font-size: var(--typography-font-size-small-body);
     font-weight: var(--typography-font-weights-regular);
+    line-height: var(--typography-line-heights-xxdense);
   }
 
     .gold-underline-large {

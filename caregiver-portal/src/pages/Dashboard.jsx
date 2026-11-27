@@ -180,6 +180,7 @@ const Dashboard = () => {
           <div className="task-frame-main-body">
             <div className="task-content-row">
               <div className="task-list">
+
                 {hasResourceCase && (
                     <>
                     <div className="image-frame">
@@ -193,7 +194,9 @@ const Dashboard = () => {
                     </>
                 )}
 
-                {(applicationPackages?.length > 0 || outstandingAdditionalAdults.length > 0 || householdMemberships?.length > 0 || (hasResourceCase && TRAINING_ON)) && (
+
+                {(applicationPackages?.length > 0 || householdMemberships?.length > 0 || (hasResourceCase && TRAINING_ON)) && (
+
                   <div className="image-frame">
                     <hr className="gold-underline-large" />
                     <h2 className="page-heading">Outstanding tasks</h2>
