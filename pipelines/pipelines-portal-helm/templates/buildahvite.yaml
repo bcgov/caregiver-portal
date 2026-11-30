@@ -49,7 +49,8 @@ spec:
           --build-arg VITE_ACCESS_CODE_RESET=$VITE_ACCESS_CODE_RESET \
           --build-arg VITE_KINSHIP_START_ON=$VITE_KINSHIP_START_ON \
           --build-arg VITE_TRAINING_ON=$VITE_TRAINING_ON \
-          --build-arg VITE_RELIEF_PROVIDERS_ON=$VITE_RELIEF_PROVIDERS_ON \          
+          --build-arg VITE_AGENCY_ON=$VITE_AGENCY_ON \
+          --build-arg VITE_RELIEF_PROVIDERS_ON=$VITE_ELIEF_PROVIDERS_ON \
           --build-arg VITE_TRAINING_LINK=$VITE_TRAINING_LINK \
           --build-arg VITE_RESUBMIT_ON=$VITE_RESUBMIT_ON \
           --build-arg VITE_ENV=$VITE_ENV \
@@ -87,7 +88,13 @@ spec:
           valueFrom:
             secretKeyRef:
               name: $(params.VITE_SECRET_NAME)
-              key: VITE_TRAINING_ON     
+              key: VITE_TRAINING_ON
+        - name: VITE_AGENCY_ON
+          valueFrom:
+            secretKeyRef:
+              name: $(params.VITE_SECRET_NAME)
+              key: VITE_AGENCY_ON
+              optional: true
         - name: VITE_TRAINING_LINK
           valueFrom:
             secretKeyRef:
@@ -97,7 +104,7 @@ spec:
           valueFrom:
             secretKeyRef:
               name: $(params.VITE_SECRET_NAME)
-              key: VITE_RESUBMIT_ON        
+              key: VITE_RESUBMIT_ON
         - name: VITE_ENV
           valueFrom:
             secretKeyRef:
@@ -128,7 +135,7 @@ spec:
             secretKeyRef:
               name: $(params.VITE_SECRET_NAME)
               key: VITE_RELIEF_PROVIDERS_ON
-              optional: true              
+              optional: true
     - name: push
       image: $(params.BUILDAH_IMAGE)
       script: |

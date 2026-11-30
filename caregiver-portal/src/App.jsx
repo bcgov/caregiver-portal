@@ -1,15 +1,21 @@
 // App.jsx
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import EnvironmentBanner from './components/EnvironmentBanner';
+import CaregiverLayout from './components/CaregiverLayout';
+import AgencyLayout from './components/agency/AgencyLayout';
+import AgencyLanding from './pages/agency/AgencyLanding';
+import AgencyDashboard from './pages/agency/AgencyDashboard';
+import AgencyProtectedRoute  from './components/agency/AgencyProtectedRoute';
 import "@bcgov/bc-sans/css/BC_Sans.css"
 
 // Components
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthCallback } from './components/AuthCallback';
-import SessionExpiryModal from './components/modals/SessionExpiryModal';
-import Footer from './components/Footer';
-import Header from './components/Header';
-import EnvironmentBanner from './components/EnvironmentBanner';
+//import SessionExpiryModal from './components/modals/SessionExpiryModal';
+//import Footer from './components/Footer';
+//import Header from './components/Header';
+
 import "./styles/index.css";
 // Pages
 
@@ -44,6 +50,7 @@ import FormResubmissionList from './pages/FormResubmissionList';
 import ActiveCaregiverTraining from './pages/ActiveCaregiverTraining';
 
 // Component to conditionally render Footer
+/*
 const ConditionalFooter = () => {
   const location = useLocation();
   const showFooter = location.pathname === '/' ||
@@ -54,8 +61,10 @@ const ConditionalFooter = () => {
 
   return showFooter ? <Footer /> : null;
 };
+*/
 
 const RELIEF_ON = import.meta.env.VITE_RELIEF_PROVIDERS_ON === 'true' || false;
+const AGENCY_ON = import.meta.env.VITE_AGENCY_ON === 'true' || false;
 
 const App = () => {
 
@@ -63,10 +72,24 @@ const App = () => {
     <Router>
     <div className="page-wrapper">
     <EnvironmentBanner />
-    <Header />
-    <SessionExpiryModal />
-    <main className="main-content">
+
+
       <Routes>
+
+        {/* Agency (Business BCeID) */}
+        {AGENCY_ON ? (
+          <Route path="/agency" element={<AgencyLayout />}>
+            <Route index element={<AgencyLanding />} />
+            <Route path="dashboard" element={<AgencyProtectedRoute><AgencyDashboard /></AgencyProtectedRoute>} />
+            <Route path="*" element={<Navigate to="/agency" replace />} />
+          </Route>
+        ) : (
+          <Route path="/agency/*" element={<Navigate to="/login" replace />} />
+        )}
+
+        {/* Caregiver (BC Services Card) */}
+        <Route element={<CaregiverLayout />}>
+
         {/* Public routes */}
         <Route path="/" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -128,10 +151,9 @@ const App = () => {
         {/* Screening Package */}
         <Route path="/screening-package/:householdMemberId" element={<ProtectedRoute><ScreeningPackage /></ProtectedRoute>}/>
         <Route path="/screening-package/:householdMemberId/screening-form/:applicationFormId" element={<ProtectedRoute><ScreeningForm /></ProtectedRoute>}/>
-
+        </Route>
       </Routes>
-    </main>
-    <ConditionalFooter />
+
     </div>
     </Router>
 

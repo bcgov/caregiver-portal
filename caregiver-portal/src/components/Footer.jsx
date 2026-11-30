@@ -1,8 +1,23 @@
-import React from 'react';
+const DEFAULT_LINKS = [
+    { href: '/login', label: 'Home' },
+    { href: '/privacy', label: 'Privacy' },
+    { href: '/contactus', label: 'Contact us' },
+  ];
 
-const Footer = () => {
+  const DEFAULT_MORE_INFO = [
+    {
+      href: 'https://www2.gov.bc.ca/gov/content/family-social-supports/fostering/caringforchildrenandyouth',
+      label: 'Caring for children and youth in B.C.',
+    },
+  ];
 
+  const Footer = ({
+    title = 'Foster & Care Provider Portal',
+    links = DEFAULT_LINKS,
+    moreInfoLinks = DEFAULT_MORE_INFO,
+  }) => {
     return (
+
         <div className="footer-container">
         <div className="footer-banner">
             <div className="footer-banner-content">
@@ -11,29 +26,32 @@ const Footer = () => {
         </div>
         <div className="footer-links-container">
             <div className="footer-links">
+
             <div className="footer-links-header">
-                Foster &amp; Care Provider Portal
+                {title}
             </div>
             <div className="footer-links-row">
-                <a href="/login">Home</a>
-                <a href="/privacy">Privacy</a>
-                <a href="/contactus">Contact us</a>
+                {links.map((l) => (
+                  <a key={l.href} href={l.href}>{l.label}</a>
+                ))}
             </div>
-            <div className="footer-links-header">
-                More Information
-            </div>
-            <div className="footer-links-row">
-                <a href="https://www2.gov.bc.ca/gov/content/family-social-supports/fostering/caringforchildrenandyouth" target="_blank">Caring for children and youth in B.C.</a>
-            </div>
-            <div className="footer-copyright">
-            © 2026 Government of British Columbia
-            </div>
-            </div>
-            
+            {moreInfoLinks.length > 0 && (
+              <>
+                <div className="footer-links-header">
+                    More Information
+                </div>
+                <div className="footer-links-row">
+                    {moreInfoLinks.map((l) => (
+                      <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+                    ))}
+                </div>
+              </>
+            )}
+
+        </div>
         </div>
         </div>
     );
-
-};
+}
 
 export default Footer;
