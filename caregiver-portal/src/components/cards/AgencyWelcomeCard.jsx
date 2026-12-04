@@ -8,7 +8,7 @@ const AgencyWelcomeCard = ({login, user, children}) => {
     const {toTitleCase} = useCommon();
 
     return (
-        <div className="welcome-card-container">
+        <div className="welcome-card-container-nogold">
             <div className="welcome-card-element">
             <h1 className='welcome-card-header'>Caregiver Agency Portal</h1>
             </div>

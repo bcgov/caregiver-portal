@@ -45,34 +45,14 @@ export default function AgencyLanding() {
         <AgencyWelcomeCard login={login}></AgencyWelcomeCard>
         </div>
       </div>
-      <div className="page-details-row">
-        <p>For contracted agencies and family care homes approved to use the ministry's service provider portal.</p>
-      </div>
+
       {errorMessage && (
         <div className="page-details-row">
           <p role="alert">{errorMessage}</p>
         </div>
       )}
 
-      <div className="page-details-row">
 
-        <Button variant="primary" onClick={login}>Log in with Business BCeID</Button>
-      </div>
-      <div className="page-details-row">
-        <p>
-          You need a{' '}
-          <a className="welcome-link" href="https://www.bceid.ca/" target="_blank" rel="noreferrer">
-            Business BCeID <ExternalLink className="welcome-link-icon" />
-          </a>{' '}
-          to log in.
-        </p>
-      </div>
-      <div className="page-details-row">
-        <p>
-          Are you a foster or kinship caregiver?{' '}
-          <Link to="/login">Go to the Foster &amp; Care Provider Portal</Link>
-        </p>
-      </div>
     </div>
   );
 }
