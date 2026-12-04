@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import Button from '../../components/Button';
-import { useAuth } from '../../hooks/useAuth';
+import AgencyWelcomeCard from '../../components/cards/AgencyWelcomeCard';
 import { useAgencyAuth } from '../../hooks/useAgencyAuth';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
@@ -13,8 +13,7 @@ const LOGIN_ERRORS = {
 };
 
 export default function AgencyLanding() {
-    const { user, loading } = useAuth(); // caregiver session
-    const { agencyUser, loading: agencyLoading } = useAgencyAuth();
+  const { agencyUser, loading } = useAgencyAuth();
   const navigate = useNavigate();
 
   const [searchParams] = useSearchParams();
@@ -23,18 +22,14 @@ export default function AgencyLanding() {
     ? (Object.hasOwn(LOGIN_ERRORS, errorCode) ? LOGIN_ERRORS[errorCode] : GENERIC_LOGIN_ERROR)
     : null;
 
-  // Send a signed-in user to their own dashboard
+  // Only the agency session matters here; a BCSC session can exist alongside it
   useEffect(() => {
-    if (loading || agencyLoading) return;
-    if (agencyUser) {
+    if (!loading && agencyUser) {
       navigate('/agency/dashboard', { replace: true });
-    } else if (user) {
-      // A signed-in caregiver is sent back to their own dashboard
-      navigate('/dashboard', { replace: true });
     }
-  }, [user, loading, agencyUser, agencyLoading, navigate]);
+  }, [agencyUser, loading, navigate]);
 
-  if (loading || agencyLoading || user || agencyUser) return null;
+  if (loading || agencyUser) return null;
 
   const login = () => {
     // The middleware starts the Business BCeID flow (direct or Kong mode)
@@ -42,9 +37,13 @@ export default function AgencyLanding() {
   };
 
   return (
-    <div className="page-details">
-      <div className="page-details-row">
-        <h1>Agency Portal</h1>
+    <div className="page">
+
+
+      <div className="task-frame-noimage">
+        <div className="task-content">
+        <AgencyWelcomeCard login={login}></AgencyWelcomeCard>
+        </div>
       </div>
       <div className="page-details-row">
         <p>For contracted agencies and family care homes approved to use the ministry's service provider portal.</p>

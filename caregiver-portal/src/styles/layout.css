@@ -203,6 +203,14 @@
   }
 }
 
+.task-frame-noimage {
+    background-color: #053662;
+    padding: var(--layout-padding-medium);
+    @media (min-width: 820px) {
+      padding: var(--layout-padding-xlarge);
+    }
+  }
+
 .task-content {
   max-width: 1120px;
   margin: auto;
