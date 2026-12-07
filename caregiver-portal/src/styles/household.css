@@ -1,8 +1,5 @@
 /* Household: summary rows, member form, household page */
 
-.householdSummaryItem:hover {
-  background: var(--surface-color-menus-hover);
-}
 
 .householdSummaryItemClickable { cursor: pointer; }
 
@@ -88,6 +85,7 @@
 .householdRemovalStatus {
     font-size: var(--typography-font-size-label);
     color: var(--typography-color-secondary);
+
   }
 
   .household-member-form{
