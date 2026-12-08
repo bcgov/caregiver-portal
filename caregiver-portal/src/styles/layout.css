@@ -203,6 +203,14 @@
   }
 }
 
+.task-frame-noimage {
+    background-color: #053662;
+    padding: var(--layout-padding-medium);
+    @media (min-width: 820px) {
+      padding: var(--layout-padding-xlarge);
+    }
+  }
+
 .task-content {
   max-width: 1120px;
   margin: auto;
@@ -399,6 +407,45 @@ gap: var(--layout-margin-small);
     line-height: var(--typography-line-heights-dense);
     padding: 0;
     margin: 0 0 var(--layout-margin-medium) 0;
+  }
+
+  /** Portal switch banner (landing pages) **/
+.portal-switch-banner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 48px;
+    flex-shrink: 0;
+    background: var(--theme-primary-blue);
+    color: var(--typography-color-primary-invert);
+    font-size: var(--typography-font-size-small-body);
+    padding: 0 var(--layout-padding-medium);
+    @media (min-width: 820px) {
+      padding: 0 var(--layout-padding-xlarge);
+    }
+  }
+
+  .portal-switch-banner-content {
+    display: flex;
+    align-items: center;
+    gap: var(--layout-margin-large);
+    color: var(--theme-gold-100);
+    width: 100%;
+    max-width: 1120px;
+  }
+
+  .portal-switch-banner-link {
+    color: var(--typography-color-primary-invert);
+    text-decoration: underline;
+    padding-left: var(--layout-padding-medium)
+  }
+
+
+
+  .portal-switch-banner-link:focus-visible {
+    outline: var(--layout-border-width-medium) solid var(--typography-color-primary-invert);
+    outline-offset: var(--layout-border-width-medium);
   }
 
 .iframe-container {

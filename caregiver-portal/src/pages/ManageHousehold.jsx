@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { CircleX } from "lucide-react";
+import { CircleX, CircleQuestionMark } from "lucide-react";
 import Breadcrumb from "../components/Breadcrumb";
 import Button from "../components/Button";
 import PersonRow from "../components/PersonRow";
@@ -87,17 +87,33 @@ const ManageHousehold = () => {
                         );
                     })}
 
-                    {added.map((p) => (
+                    {added.map((p) => {
+                        const name = `${p.firstName} ${p.lastName}`;
+                        const openConsent = () =>
+                            navigate(`/additional-adult/application-package/${p.applicationPackageId}/consent-summary/${p.householdMemberId}`,);
+                        return (
                         <PersonRow
                             key={p.householdMemberId}
                             name={`${p.firstName} ${p.lastName}`}
                             tag={p.relationshipToPrimary}
+                            onClick={p.submitted ? undefined : openConsent}
                         >
                             <span className="householdRemovalStatus">
                                 {p.submitted ? "Screening submitted" : "Information required"}
                             </span>
+                            {!p.submitted && (
+                        <button
+                            type="button"
+                            className="householdActionButton householdActionView"
+                            onClick={(e) => { e.stopPropagation(); openConsent(); }}
+                            aria-label={`View consent summary for ${name}`}
+                        >
+                            <CircleQuestionMark size={20} />
+                        </button>
+                    )}
                         </PersonRow>
-                    ))}
+                    );
+                    })}
 
                     </div>
                 </div>

@@ -1,7 +1,7 @@
 // src/pages/login.jsx
 import { useAuth } from "../hooks/useAuth";
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../styles/index.css";
 import Button from "../components/Button";
 import FosterApplicationStart from "../components/FosterApplicationStart";
@@ -14,6 +14,7 @@ import { Loader2 } from "lucide-react";
 export default function Home() {
   const { user, login, loading } = useAuth();
   const navigate = useNavigate();
+  const AGENCY_ON = import.meta.env.VITE_AGENCY_ON === 'true' || false;
 
   // redirect to dashboard if user is logged in
   useEffect(() => {
@@ -57,11 +58,19 @@ export default function Home() {
           </div>
           <div className="page-details-row">
             <div className="page-details-content">
-          <FosterApplicationStart onClick={login} disabled={true} showImage={false}/>
-          <OOCApplicationStart></OOCApplicationStart>
-          <AccessCard login={login} active={false}/>
+                <FosterApplicationStart onClick={login} disabled={true} showImage={false}/>
+                <OOCApplicationStart></OOCApplicationStart>
+                <AccessCard login={login} active={false}/>
+            </div>
+            </div>
+            {AGENCY_ON && (
+          <div className="page-details-row">
+            <p>
+              Are you a contracted agency or family care home?{' '}
+              <Link to="/agency">Log in to the Agency Portal</Link>
+            </p>
           </div>
-        </div>
+        )}
         </div>
     </div>
   );
