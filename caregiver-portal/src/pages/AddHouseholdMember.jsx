@@ -14,7 +14,7 @@ import { toIsoLocal, twoYearsFromToday, validateMoveInDate } from "../utils/case
 import { validatePerson } from "../utils/personValidation";
 import "../styles/index.css";
 
-const RELATIONSHIPS = ["Child", "Parent", "Sibling", "Grandparent", "Grandchild", "Boarder", "Other"];
+const RELATIONSHIPS = ["Child", "Parent", "Sibling", "Grandparent", "Grandchild", "Other"];
 
 const EMPTY = {
     relationshipToPrimary: "",
