@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { AlertCircle, Loader2, RefreshCw, Plus, Trash2, Trash } from 'lucide-react';
 import Button from './Button';
-import DateField from './Date'; 
+import DateField from './Date';
 import { useHousehold } from '../hooks/useHousehold';
 import { useDates } from '../hooks/useDates';
 import { MIN_ADULT_AGE, MAX_EMAIL_LENGTH, EMAIL_REGEX } from '../constants/household';
@@ -76,13 +76,13 @@ const Household = ({ applicationPackageId, applicationFormId, householdHook }) =
 
     setFieldLengthErrors(prev => ({ ...prev, [fieldKey]: '' }));
     return true;
-  }; 
+  };
 
     // Check if a required field is empty
     const isFieldEmpty = (value) => {
       return !value || value.trim() === '';
     };
-  
+
   // Get error class for empty required fields
   const getFieldErrorClass = (value) => {
     return isFieldEmpty(value) ? 'form-control-error' : '';
@@ -180,7 +180,7 @@ const Household = ({ applicationPackageId, applicationFormId, householdHook }) =
 
     return { isDuplicate: false };
   };
-  
+
   // helper to check of the household member is also the primary applicant; this is an error
   const isPrimaryApplicantDuplicate = (firstName, lastName, dob) => {
     if (!primaryApplicant || !firstName || !lastName || !dob) return false;
@@ -189,8 +189,8 @@ const Household = ({ applicationPackageId, applicationFormId, householdHook }) =
         firstName.charAt(0).toUpperCase() === primaryApplicant.firstName.charAt(0).toUpperCase() &&
         lastName.toLowerCase().trim() === primaryApplicant.lastName.toLowerCase().trim() &&
         dob === primaryApplicant.dob
-    );  
-}; 
+    );
+};
 
     // set initial UI state based on loaded data
 
@@ -231,7 +231,7 @@ useEffect(() => {
     if (
       !newDuplicateErrors['partner'] &&
       isPrimaryApplicantDuplicate(partner.firstName, partner.lastName, partner.dob)
-  ) { 
+  ) {
       newDuplicateErrors['partner'] = 'This person matches the primary applicant and cannot be added as a household member.';
   }
   }
@@ -285,7 +285,7 @@ useEffect(() => {
       if (
         !newDuplicateErrors[`member-${memberId}`] &&
         isPrimaryApplicantDuplicate(member.firstName, member.lastName, member.dob)
-    ) { 
+    ) {
         newDuplicateErrors[`member-${memberId}`] = 'This person matches the primary applicant and cannot be added as a household member.';
     }
     });
@@ -379,7 +379,7 @@ useEffect(() => {
             setDuplicateErrors(prev => ({ ...prev, 'partner': '' }));
           }
         }
-      }    
+      }
 
     // check against primary applicant
     const partnerFirstName = field === 'firstName' ? value : partner.firstName;
@@ -424,9 +424,9 @@ useEffect(() => {
       );
     }
 
-    if (field === 'dob' && value) {                                                                                                                         
-      const age = calculateAge(value);                                                                                                                      
-      if (age < MIN_ADULT_AGE) {                                 
+    if (field === 'dob' && value) {
+      const age = calculateAge(value);
+      if (age < MIN_ADULT_AGE) {
         setFieldLengthErrors(prev => ({
           ...prev,
           [`member-${memberId}-dob`]: 'Adult household members must be 18 years of age or older; you can enter children and youth on the next page.'
@@ -436,7 +436,7 @@ useEffect(() => {
       } else {
         setFieldLengthErrors(prev => ({ ...prev, [`member-${memberId}-dob`]: ''}))
       }
-    }    
+    }
 
     // Email validation - ONLY for adults (18+)
     if (field === 'email') {
@@ -487,7 +487,7 @@ useEffect(() => {
         if (dupCheck.isDuplicate) {
           setDuplicateErrors(prev => ({
             ...prev,
-            [`member-${memberId}`]: `This person (${dupCheck.name}) is already in your household; they 
+            [`member-${memberId}`]: `This person (${dupCheck.name}) is already in your household; they
     can be removed.`
           }));
         } else {
@@ -539,10 +539,10 @@ useEffect(() => {
       setDuplicateErrors(prev => ({
           ...prev,
           [`member-${memberId}`]: 'This person matches the primary applicant and cannot be added as a household member.'
-      }));  
+      }));
   } else if (!duplicateErrors[`member-${memberId}`]) {
       setDuplicateErrors(prev => ({ ...prev, [`member-${memberId}`]: '' }));
-  } 
+  }
 
     // update the state at the end
     updateHouseholdMember(memberIndex, field, value);
@@ -554,37 +554,37 @@ useEffect(() => {
       partnerRef.current = partner;
     }, [partner]);
 
-    // keep a ref to latest household members state so the cleanup can access it                                     
+    // keep a ref to latest household members state so the cleanup can access it
     const householdMembersRef = useRef(householdMembers);
-    useEffect(() => {                           
+    useEffect(() => {
       householdMembersRef.current = householdMembers;
     }, [householdMembers]);
 
-    // track true unmount vs dep-change re-run                                                                       
-    const isUnmountingRef = useRef(false);                                                                         
-    useEffect(() => {                           
-      isUnmountingRef.current = false;                                                                               
+    // track true unmount vs dep-change re-run
+    const isUnmountingRef = useRef(false);
+    useEffect(() => {
+      isUnmountingRef.current = false;
       return () => {
-        isUnmountingRef.current = true;                                                                              
-      };            
-    }, []); 
+        isUnmountingRef.current = true;
+      };
+    }, []);
 
-    const isPartnerSaveable = (p) => hasPartner && 
-                                      p.isDirty && 
-                                      p.firstName && 
-                                      p.lastName && 
-                                      p.dob && 
-                                      p.email && 
-                                      p.relationship && 
-                                      p.genderType && 
-                                      !emailValidationErrors['partner-email'] && 
+    const isPartnerSaveable = (p) => hasPartner &&
+                                      p.isDirty &&
+                                      p.firstName &&
+                                      p.lastName &&
+                                      p.dob &&
+                                      p.email &&
+                                      p.relationship &&
+                                      p.genderType &&
+                                      !emailValidationErrors['partner-email'] &&
                                       !fieldLengthErrors['partner-email'] &&
                                       !fieldLengthErrors['partner-dob'] &&
                                       !duplicateErrors['partner'] &&
                                       calculateAge(p.dob) >= MIN_ADULT_AGE;
 
     const isMemberSaveable = (member) => {
-      const isAdult = calculateAge(member.dob) >= MIN_ADULT_AGE; 
+      const isAdult = calculateAge(member.dob) >= MIN_ADULT_AGE;
       const isComplete = member.firstName && member.lastName && member.dob && member.relationship && member.genderType;
       const memberId = member.householdMemberId || householdMembers.indexOf(member);
       const hasEmail = !!member.email;
@@ -603,20 +603,20 @@ useEffect(() => {
           saveHouseholdMember(member).then((savedMember) => {
             const memberIndex = householdMembers.indexOf(member);
             if (savedMember.householdMemberId && !member.householdMemberId) {
-              updateHouseholdMember(memberIndex, 'householdMemberId', savedMember.householdMemberId);            
-            }   
-            updateHouseholdMember(member.householdMemberId || memberIndex, 'isDirty', false);                    
+              updateHouseholdMember(memberIndex, 'householdMemberId', savedMember.householdMemberId);
+            }
+            updateHouseholdMember(member.householdMemberId || memberIndex, 'isDirty', false);
             savingMembersRef.current.delete(saveId);
           }).catch((error) => {
             console.error(error);
             const memberId = member.householdMemberId || householdMembers.indexOf(member);
-            if (error.message && error.message.startsWith('DUPLICATE:')) {                                       
-              setDuplicateErrors(prev => ({ 
-                ...prev,                                                                                         
+            if (error.message && error.message.startsWith('DUPLICATE:')) {
+              setDuplicateErrors(prev => ({
+                ...prev,
                 [`member-${memberId}`]: 'This person is already in your household; they can be removed.'
-              }));                                                                                               
+              }));
             }
-            savingMembersRef.current.delete(saveId); 
+            savingMembersRef.current.delete(saveId);
           });
         }
       }
@@ -629,9 +629,9 @@ useEffect(() => {
         if (isPartnerSaveable(partner)) {
           saveHouseholdMember(partner).catch(console.error);
         }
-      }, 2000); // 2 seconds delay      
+      }, 2000); // 2 seconds delay
 
-      return () => { 
+      return () => {
         clearTimeout(timer); // reset the clock.
         if (isUnmountingRef.current) {
           // save immediately on unmount if partner is complete
@@ -642,17 +642,17 @@ useEffect(() => {
     }, [partner.firstName, partner.lastName, partner.dob, partner.email, hasPartner, partner, saveHouseholdMember, emailValidationErrors, fieldLengthErrors, calculateAge]);
 
     // auto save household members when they have completed data
-    useEffect(() => {                                                                                                
+    useEffect(() => {
       const timer = setTimeout(() => {
-        if (householdMembers.length > 0) saveDirtyMembers(householdMembers);                                         
-      }, 2000);                                 
-                                            
+        if (householdMembers.length > 0) saveDirtyMembers(householdMembers);
+      }, 2000);
+
       return () => {
-        clearTimeout(timer);                                                                                         
+        clearTimeout(timer);
         if (isUnmountingRef.current) saveDirtyMembers(householdMembersRef.current);
-      };                                                                                                             
+      };
     }, [householdMembers, saveHouseholdMember, calculateAge, updateHouseholdMember, emailValidationErrors,
-    fieldLengthErrors, duplicateErrors]); 
+    fieldLengthErrors, duplicateErrors]);
 
     const handleRemovePartner = async () => {
       if (hasPartner && partner.firstName && partner.lastName && partner.dob && partner.email) {
@@ -666,7 +666,7 @@ useEffect(() => {
   }, [loadHousehold]);
 
     return (
-        
+
         <div className="form-container">
 
         <form>
@@ -701,7 +701,7 @@ useEffect(() => {
               No
             </label>
         </div>
-          
+
         {hasPartner && (
          <>
             <h3 className="form-group-header">My spouse/partner</h3>
@@ -744,7 +744,7 @@ useEffect(() => {
                   id="partner-lastName"
                   value={partner.lastName}
                   onChange={(e) => handleUpdatePartner('lastName', e.target.value)}
-                  className={`form-control ${getFieldErrorClass(partner.lastName)}`}                  
+                  className={`form-control ${getFieldErrorClass(partner.lastName)}`}
                   maxLength={MAX_NAME_LENGTH}
                 />
                 <FieldError type="Last name" value={partner.lastName} />
@@ -752,7 +752,7 @@ useEffect(() => {
                 <label htmlFor="partner-dob" className="form-control-label">
                       Date of Birth<span className="required">*</span>
                 </label>
-                <DateField 
+                <DateField
                   id="partner-dob"
                   variant='adult'
                   value={partner.dob}
@@ -832,7 +832,7 @@ useEffect(() => {
                   {duplicateErrors['partner']}
                 </div>
               )}
-               </div> 
+               </div>
         </>
         )}
         </fieldset>
@@ -873,7 +873,7 @@ useEffect(() => {
               No
             </label>
           </div>
-      
+
 
         {hasHousehold && (
          <>
@@ -881,23 +881,23 @@ useEffect(() => {
 
 
             <h3 className="form-group-header">Other persons in your home</h3>
-        
+
             <div className="section-description">
               <p>
               All persons 18 years or older in your home will be required to consent to background checks before your application can be approved. Once you submit your application, we’ll send them an email asking them to log in with their BC Services Card to provide those consents.
               </p>
             </div>
-            
+
             {householdMembers.length === 0 && (
               <div className="empty-state">
                 <p>No household members added yet. Click "Add Member" to start.</p>
               </div>
-            )}            
+            )}
             {householdMembers.map((member, index) => (
               <div key={member.householdMemberId || `new-member-${index}`} className="household-member-form">
                 <div className="member-header">
                   <h3>Person {index + 1}</h3>
-             
+
                   <Button
                     type="button"
                     onClick={() => removeHouseholdMember(member.householdMemberId)}
@@ -906,9 +906,9 @@ useEffect(() => {
                   >
                     Remove <Trash size={16} />
                   </Button>
-                  
+
                 </div>
-                
+
                 <div className="form-sub-group">
                 <label htmlFor={`member-${member.householdMemberId}-relationship`} className="form-control-label">
                     Relationship to you<span className="required">*</span>
@@ -917,7 +917,7 @@ useEffect(() => {
                     id={`member-${member.householdMemberId}-relationship`}
                     value={member.relationship}
                     onChange={(e) => handleUpdateHouseholdMember(member.householdMemberId || index, 'relationship', e.target.value)}
-                    className={getFieldErrorClass(member.relationship)}                    
+                    className={getFieldErrorClass(member.relationship)}
                   >
                     <option value="">Select relationship</option>
                     <option value="Child">Child</option>
@@ -925,11 +925,10 @@ useEffect(() => {
                     <option value="Sibling">Sibling</option>
                     <option value="Grandparent">Grandparent</option>
                     <option value="Grandchild">Grandchild</option>
-                    <option value="Boarder">Boarder</option>
                     <option value="Other">Other</option>
                   </select>
                   <FieldError type="relationship" value={member.relationship} />
-           
+
                   <label htmlFor={`member-${member.householdMemberId}-firstName`} className="form-control-label">
                     First Name<span className="required">*</span>
                   </label>
@@ -968,7 +967,7 @@ useEffect(() => {
                   <label htmlFor={`member-${member.householdMemberId}-dob`} className="form-control-label">
                     Date of Birth<span className="required">*</span>
                   </label>
-                  <DateField 
+                  <DateField
                     id={`member-${member.householdMemberId}-dob`}
                     variant='adult18'
                     value={member.dob}
@@ -1026,7 +1025,7 @@ useEffect(() => {
                           <FieldError type="gender" value={member.genderType} />
                         </div>
 
-                  
+
                     <>
                   <label htmlFor={`member-${member.householdMemberId}-email`} className="form-control-label">
                     Email<span className="required">*</span>
@@ -1046,9 +1045,9 @@ useEffect(() => {
                       {emailValidationErrors[`member-${member.householdMemberId || index}-email`] ||
                       fieldLengthErrors[`member-${member.householdMemberId || index}-email`]}
                     </label>
-                  )}  
+                  )}
                   </>
-                  
+
                 </div>
 
                 {duplicateErrors[`member-${member.householdMemberId || index}`] && (
@@ -1057,7 +1056,7 @@ useEffect(() => {
                       {duplicateErrors[`member-${member.householdMemberId || index}`]}
                     </div>
                   )}
-        
+
               </div>
               ))}
               <div className="section-header">
@@ -1069,10 +1068,10 @@ useEffect(() => {
             </div>
           </div>
         </>
-        
+
         )}
         </fieldset>
-        
+
         {saveStatus !== '' && (
           <div className="debug-message">
             {saveStatus}
@@ -1084,5 +1083,5 @@ useEffect(() => {
     );
 
 };
-    
+
 export default Household;
